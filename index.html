@@ -1,0 +1,31 @@
+Вот минимальный вариант: сохрани код в `index.html` и открой файл в браузере.
+
+```html
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кликер</title>
+  <style>
+    body { font: 20px system-ui; text-align: center; padding: 60px 20px; background: #f4f0ff; }
+    button { font: inherit; padding: 18px 32px; border: 0; border-radius: 14px; background: #7657e8; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Кликер</h1>
+  <p>Очки: <span id="score">0</span></p>
+  <button id="clicker">Нажми меня!</button>
+
+  <script>
+    let score = 0;
+    const scoreDisplay = document.querySelector("#score");
+
+    document.querySelector("#clicker").addEventListener("click", () => {
+      score += 1;
+      scoreDisplay.textContent = score;
+    });
+  </script>
+</body>
+</html>
+```
