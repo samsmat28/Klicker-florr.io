@@ -3,30 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кликер: нажми и копи!</title>
+  <title>Кликер — меню игры</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="menu-screen" id="menuScreen">
-    <p class="tag">МИНИ-ИГРА</p>
-    <h1>Кликер</h1>
-    <p class="subtitle">Нажми на кнопку. Собирай очки. Улучшай рекорд!</p>
-    <button id="playButton">🎮 Играть</button>
-    <button id="resetButton" class="secondary">↻ Сбросить счёт</button>
-  </main>
-  <main class="game hidden" id="gameScreen">
-    <button id="backButton" class="back-button">← Меню</button>
-    <p class="tag">МИНИ-ИГРА</p>
-    <h1>Кликер</h1>
-    <p class="subtitle">Нажимай и собирай очки!</p>
-<section class="score-card">
-  <span>ТВОИ ОЧКИ</span>
-  <strong id="score">0</strong>
+  <main class="setup-screen" id="menuScreen">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✦</span> КЛИКЕР</div>
+      <span class="topbar-label">ТВОЯ МИНИ-ИГРА</span>
+    </header>
+<section class="setup-layout">
+  <div class="preview-column">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ПРЕДПРОСМОТР</p>
+        <h1>Твоя игра</h1>
+      </div>
+      <span class="live-badge"><i></i> LIVE</span>
+    </div>
+
+    <div class="preview-frame">
+      <div class="preview-glow"></div>
+      <div class="preview-card">
+        <div class="preview-top"><span>✦ КЛИКЕР</span><span class="preview-dots">● ● ●</span></div>
+        <div class="preview-content">
+          <div class="preview-emblem">✦</div>
+          <p class="preview-kicker">МИНИ-ИГРА</p>
+          <h2 id="previewTitle">Кликер</h2>
+          <p class="preview-description">Нажимай, собирай очки<br>и побей свой рекорд!</p>
+          <div class="preview-score"><span>ТВОИ ОЧКИ</span><strong id="previewScore">0</strong></div>
+          <button class="preview-click" type="button">✨ Нажми меня!</button>
+          <p class="preview-footnote">Каждое нажатие приносит +1 очко</p>
+        </div>
+      </div>
+      <span class="spark spark-one">✦</span>
+      <span class="spark spark-two">✧</span>
+    </div>
+  </div>
+
+  <aside class="settings-panel">
+    <p class="eyebrow">НАСТРОЙКИ</p>
+    <h2>Подготовь игру</h2>
+    <p class="settings-intro">Настрой вид игры перед стартом.</p>
+
+    <label class="field-label" for="gameName">Название игры</label>
+    <input id="gameName" class="text-input" type="text" maxlength="24" value="Кликер" placeholder="Например, Супер-кликер">
+
+    <span class="field-label">Цвет кнопки</span>
+    <div class="color-options">
+      <button class="color-choice selected" type="button" data-color="gold" aria-label="Золотой цвет"></button>
+      <button class="color-choice purple" type="button" data-color="purple" aria-label="Фиолетовый цвет"></button>
+      <button class="color-choice mint" type="button" data-color="mint" aria-label="Мятный цвет"></button>
+      <button class="color-choice pink" type="button" data-color="pink" aria-label="Розовый цвет"></button>
+    </div>
+
+    <div class="settings-note"><span>✦</span><p>Настройки можно будет поменять позже.</p></div>
+    <button id="playButton" class="primary-button" type="button">🎮　Играть</button>
+    <button id="resetButton" class="reset-button" type="button">↻　Сбросить счёт</button>
+  </aside>
 </section>
 
-<button id="clicker">✨ Нажми меня!</button>
-<p class="hint">Каждое нажатие приносит +1 очко</p>
+<footer class="page-footer"><span>✦</span> Маленькая игра — большие рекорды</footer>
 
   </main>
+  <main class="game-screen hidden" id="gameScreen">
+    <button id="backButton" class="back-button" type="button">←　К настройкам</button>
+    <p class="tag">МИНИ-ИГРА</p>
+    <h1 id="gameTitle">Кликер</h1>
+    <p class="subtitle">Нажимай и собирай очки!</p>
+    <section class="score-card">
+      <span>ТВОИ ОЧКИ</span>
+      <strong id="score">0</strong>
+    </section>
+    <button id="clicker" type="button">✨ Нажми меня!</button>
+    <p class="hint">Каждое нажатие приносит +1 очко</p>
+  </main>
 </body>
+</html>
