@@ -118,3 +118,35 @@ right: 12px;
 left: 12px;
 justify-content: center;
 }
+.hidden { display: none !important; }
+.menu-screen {
+width: min(100%, 520px);
+padding: 48px 32px;
+text-align: center;
+border: 1px solid #ffffff30;
+border-radius: 30px;
+background: linear-gradient(145deg, #553482, #241b3e);
+box-shadow: 0 24px 80px #08051399;
+}
+.menu-screen h1 { margin: 0; font-size: 56px; }
+.menu-screen .subtitle { margin: 14px 0 32px; }
+.menu-screen button { display: block; margin-top: 14px; }
+.menu-screen button.secondary {
+color: #fff;
+background: #ffffff16;
+box-shadow: none;
+border: 1px solid #ffffff35;
+}
+.back-button {
+width: auto;
+margin: 0 0 20px;
+padding: 10px 14px;
+color: #fff;
+background: #ffffff18;
+box-shadow: none;
+border: 1px solid #ffffff35;
+}
+@media (max-width: 480px) {
+.menu-screen { padding: 36px 22px; }
+.menu-screen h1 { font-size: 44px; }
+}
