@@ -4,105 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Кликер: нажми и копи!</title>
-  <style>
-    * { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  color: #fff;
-  font: 18px system-ui, sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 0%, #6339ae 0%, transparent 55%),
-    #171229;
-}
+  <script>
+  const scoreDisplay = document.querySelector("#score");
+  const clicker = document.querySelector("#clicker");
 
-.game {
-  width: min(100%, 460px);
-  padding: 40px 28px;
-  text-align: center;
-  border: 1px solid #ffffff24;
-  border-radius: 28px;
-  background: #ffffff0d;
-  box-shadow: 0 24px 80px #08051399;
-}
+  let score = Number(localStorage.getItem("clickerScore")) || 0;
+  scoreDisplay.textContent = score;
 
-.tag {
-  display: inline-block;
-  margin: 0 0 12px;
-  padding: 6px 12px;
-  border: 1px solid #ffffff30;
-  border-radius: 999px;
-  color: #d7c7ff;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
+  clicker.addEventListener("click", () => {
+    score += 1;
+    scoreDisplay.textContent = score;
+    localStorage.setItem("clickerScore", score);
 
-h1 { margin: 0; font-size: 44px; }
-
-.subtitle {
-  margin: 12px 0 28px;
-  color: #c9c3d9;
-  line-height: 1.5;
-}
-
-.score-card {
-  display: grid;
-  gap: 4px;
-  margin-bottom: 24px;
-  padding: 18px;
-  border-radius: 20px;
-  background: #ffffff0c;
-}
-
-.score-card span {
-  color: #c9c3d9;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.score-card strong {
-  color: #ffe66d;
-  font-size: 56px;
-  line-height: 1.1;
-}
-
-button {
-  width: 100%;
-  padding: 18px;
-  border: 0;
-  border-radius: 16px;
-  color: #25143f;
-  background: linear-gradient(135deg, #ffe66d, #ffbb55);
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 6px 0 #c58b31;
-  transition: transform .12s, box-shadow .12s;
-}
-
-button:hover { transform: translateY(-2px); }
-
-button:active {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 #c58b31;
-}
-
-.hint {
-  margin: 18px 0 0;
-  color: #aaa2c1;
-  font-size: 14px;
-}
-
-@media (max-width: 480px) {
-  .game { padding: 32px 22px; }
-  h1 { font-size: 36px; }
-}
-
-  </style>
+    clicker.classList.remove("pop");
+    void clicker.offsetWidth;
+    clicker.classList.add("pop");
+  });
+</script>
 </head>
 <body>
   <main class="game">
