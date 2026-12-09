@@ -8,14 +8,18 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <nav class="menu">
-    <button id="playButton" class="menu-button">Играть</button>
-    <button id="resetButton" class="menu-button secondary">Сбросить счёт</button>
-  </nav>
-  <main class="game">
+  <main class="menu-screen" id="menuScreen">
     <p class="tag">МИНИ-ИГРА</p>
     <h1>Кликер</h1>
-    <p class="subtitle">Нажимай на кнопку, собирай очки и побей свой рекорд!</p>
+    <p class="subtitle">Нажми на кнопку. Собирай очки. Улучшай рекорд!</p>
+    <button id="playButton">🎮 Играть</button>
+    <button id="resetButton" class="secondary">↻ Сбросить счёт</button>
+  </main>
+  <main class="game hidden" id="gameScreen">
+    <button id="backButton" class="back-button">← Меню</button>
+    <p class="tag">МИНИ-ИГРА</p>
+    <h1>Кликер</h1>
+    <p class="subtitle">Нажимай и собирай очки!</p>
 <section class="score-card">
   <span>ТВОИ ОЧКИ</span>
   <strong id="score">0</strong>
