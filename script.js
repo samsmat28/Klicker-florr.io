@@ -10,3 +10,13 @@ clicker.classList.remove("pop");
 void clicker.offsetWidth;
 clicker.classList.add("pop");
 });
+document.querySelector("#playButton").addEventListener("click", () => {
+document.querySelector("#clicker").scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
+document.querySelector("#resetButton").addEventListener("click", () => {
+score = 0;
+scoreDisplay.textContent = score;
+localStorage.setItem("clickerScore", score);
+});
